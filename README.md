@@ -64,9 +64,13 @@ Run the test suite with statement coverage using `go test ./... -coverprofile=co
 
 ### Installation
 
-Recommended method is using Docker with the prebuilt dockerimage: [ghcr.io/scrin/ruuvibridge](https://ghcr.io/scrin/ruuvibridge) for which you can use the provided [composefile](./docker-compose.yml)
+The Docker workflows publish to `ghcr.io/<owner>/<repository>`, using lowercase repository names. To use the provided [compose file](./docker-compose.yml), set `RUUVIBRIDGE_IMAGE` to the image published by your repository:
 
-Without docker you can download prebuilt binaries from the [releases](https://github.com/Scrin/RuuviBridge/releases) page. For production use it's recommended to set up as a service.
+```sh
+RUUVIBRIDGE_IMAGE='ghcr.io/<owner>/<repository>:latest' docker compose up -d
+```
+
+Replace `<owner>` and `<repository>` with your lowercase GitHub owner and repository names. Without Docker you can download prebuilt binaries from the [releases](../../releases) page. For production use it's recommended to set up as a service.
 
 ### Home Assistant MQTT discovery
 
