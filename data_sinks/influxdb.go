@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Scrin/RuuviBridge/common/limiter"
-	"github.com/Scrin/RuuviBridge/config"
-	"github.com/Scrin/RuuviBridge/parser"
+	"github.com/barcar/RuuviBridge/common/limiter"
+	"github.com/barcar/RuuviBridge/config"
+	"github.com/barcar/RuuviBridge/parser"
 	influxdb "github.com/influxdata/influxdb-client-go/v2"
 	"github.com/influxdata/influxdb-client-go/v2/api/write"
 	"github.com/rs/zerolog/log"

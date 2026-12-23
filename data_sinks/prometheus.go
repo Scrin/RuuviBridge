@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"runtime"
 
-	"github.com/Scrin/RuuviBridge/common/version"
-	"github.com/Scrin/RuuviBridge/config"
-	"github.com/Scrin/RuuviBridge/parser"
+	"github.com/barcar/RuuviBridge/common/version"
+	"github.com/barcar/RuuviBridge/config"
+	"github.com/barcar/RuuviBridge/parser"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/rs/zerolog/log"

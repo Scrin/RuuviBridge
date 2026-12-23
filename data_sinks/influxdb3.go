@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/InfluxCommunity/influxdb3-go/v2/influxdb3"
-	"github.com/Scrin/RuuviBridge/common/limiter"
-	"github.com/Scrin/RuuviBridge/config"
-	"github.com/Scrin/RuuviBridge/parser"
+	"github.com/barcar/RuuviBridge/common/limiter"
+	"github.com/barcar/RuuviBridge/config"
+	"github.com/barcar/RuuviBridge/parser"
 	"github.com/influxdata/line-protocol/v2/lineprotocol"
 	"github.com/rs/zerolog/log"
 )

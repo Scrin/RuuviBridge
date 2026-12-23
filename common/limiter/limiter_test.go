@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Scrin/RuuviBridge/parser"
+	"github.com/barcar/RuuviBridge/parser"
 )
 
 func TestCheck(t *testing.T) {

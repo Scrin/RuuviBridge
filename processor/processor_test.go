@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Scrin/RuuviBridge/config"
-	"github.com/Scrin/RuuviBridge/parser"
+	"github.com/barcar/RuuviBridge/config"
+	"github.com/barcar/RuuviBridge/parser"
 )
 
 func TestRunStartsEnabledSourcesAndSinks(t *testing.T) {

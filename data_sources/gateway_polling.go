@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Scrin/RuuviBridge/config"
-	"github.com/Scrin/RuuviBridge/parser"
+	"github.com/barcar/RuuviBridge/config"
+	"github.com/barcar/RuuviBridge/parser"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 )

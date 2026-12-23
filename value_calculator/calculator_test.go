@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/Scrin/RuuviBridge/parser"
+	"github.com/barcar/RuuviBridge/parser"
 )
 
 func float(value float64) *float64 { return &value }
