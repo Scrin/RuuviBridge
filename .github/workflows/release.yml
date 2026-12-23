@@ -9,6 +9,9 @@ jobs:
   docker:
     name: docker
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -22,6 +25,9 @@ jobs:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set image name
+        id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
       - name: Build and push
         uses: docker/build-push-action@v2
         with:
@@ -29,10 +35,12 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64,linux/arm/v7
           build-args: VERSION=${{ github.event.release.tag_name }}
-          tags: ghcr.io/scrin/ruuvibridge:${{ github.event.release.tag_name }}
+          tags: ${{ steps.image.outputs.name }}:${{ github.event.release.tag_name }}
   binaries:
     name: binaries
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     strategy:
       max-parallel: 1
       matrix:
@@ -48,14 +56,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v2
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Get module path
+        id: module
+        run: |
+          module="$(go list -m)"
+          echo "path=$module" >> "$GITHUB_OUTPUT"
       - name: Build binary
         uses: wangyoucao577/go-release-action@v1.53
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           goos: ${{ matrix.goos }}
           goarch: ${{ matrix.goarch }}
-          goversion: 1.24
-          ldflags: "-X github.com/Scrin/RuuviBridge/common/version.Version=${{ github.event.release.tag_name }}"
+          goversion: 1.26
+          ldflags: "-X ${{ steps.module.outputs.path }}/common/version.Version=${{ github.event.release.tag_name }}"
           project_path: ./cmd/ruuvibridge
           binary_name: ruuvibridge
           retry: 10

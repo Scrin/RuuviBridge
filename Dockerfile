@@ -1,10 +1,11 @@
-FROM golang:1.24-alpine as build
+FROM golang:1.26-alpine as build
 
 ARG VERSION="unknown-docker"
 
-WORKDIR /go/src/github.com/Scrin/RuuviBridge/
+WORKDIR /src
 COPY . ./
-RUN go install -v -ldflags "-X github.com/Scrin/RuuviBridge/common/version.Version=${VERSION}" ./cmd/ruuvibridge
+RUN module="$(go list -m)" && \
+    go install -v -ldflags "-X ${module}/common/version.Version=${VERSION}" ./cmd/ruuvibridge
 
 FROM alpine
 

@@ -58,11 +58,21 @@ Check [config.sample.yml](./config.sample.yml) for a sample config. By default t
 
 By default RuuviBridge parses the config in a flexible way, ignoring all unknown fields. This can be changed with `-strict-config` command line flag, which will make RuuviBridge throw errors if there are unknown entries in the config. Do note that this only validates whether the config has a valid structure with right keys (ie. no typos in the keys), it does not validate whether the config makes sense as such.
 
+### Tests
+
+Run the test suite with statement coverage using `go test ./... -coverprofile=coverage.out`. CI runs on pushes and pull requests and requires 100% statement coverage across all packages. Docker images are published only on pushes to `master` and on releases.
+
+The Go module and import paths retain the upstream `github.com/Scrin/RuuviBridge` name in forks; builds use the checked-out source.
+
 ### Installation
 
-Recommended method is using Docker with the prebuilt dockerimage: [ghcr.io/scrin/ruuvibridge](https://ghcr.io/scrin/ruuvibridge) for which you can use the provided [composefile](./docker-compose.yml)
+The Docker workflows publish to `ghcr.io/<owner>/<repository>`, using lowercase repository names. To use the provided [compose file](./docker-compose.yml), set `RUUVIBRIDGE_IMAGE` to the image published by your repository:
 
-Without docker you can download prebuilt binaries from the [releases](https://github.com/Scrin/RuuviBridge/releases) page. For production use it's recommended to set up as a service.
+```sh
+RUUVIBRIDGE_IMAGE='ghcr.io/<owner>/<repository>:latest' docker compose up -d
+```
+
+Replace `<owner>` and `<repository>` with your lowercase GitHub owner and repository names. Without Docker you can download prebuilt binaries from the [releases](../../releases) page. For production use it's recommended to set up as a service.
 
 ### Home Assistant MQTT discovery
 

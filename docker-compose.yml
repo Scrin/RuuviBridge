@@ -1,7 +1,7 @@
 version: "3.5"
 services:
   ruuvibridge:
-    image: ghcr.io/scrin/ruuvibridge
+    image: ${RUUVIBRIDGE_IMAGE:?Set RUUVIBRIDGE_IMAGE to your repository's GHCR image}
     container_name: ruuvibridge
     restart: unless-stopped
     # Uncomment/change if you intend to use the http listener and/or Prometheus (in the sample config they're on ports 8080 and 8081, respectively)

@@ -112,7 +112,7 @@ type Config struct {
 
 func ReadConfig(configFile string, strict bool) (Config, error) {
 	if _, err := os.Stat(configFile); errors.Is(err, os.ErrNotExist) {
-		return Config{}, fmt.Errorf(fmt.Sprintf("No config found! Tried to open \"%s\"", configFile))
+		return Config{}, fmt.Errorf("No config found! Tried to open %q", configFile)
 	}
 
 	f, err := os.Open(configFile)
