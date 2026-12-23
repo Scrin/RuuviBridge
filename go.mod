@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/InfluxCommunity/influxdb3-go/v2 v2.17.0
-	github.com/eclipse/paho.mqtt.golang v1.5.1
+	github.com/eclipse/paho.mqtt.golang v1.5.2
 	github.com/influxdata/influxdb-client-go/v2 v2.14.0
 	github.com/influxdata/line-protocol/v2 v2.2.1
 	github.com/prometheus/client_golang v1.25.0
