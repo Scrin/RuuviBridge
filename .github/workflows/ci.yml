@@ -2,8 +2,10 @@ name: ci
 
 on:
   push:
-    branches:
-      - master
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -24,6 +26,7 @@ jobs:
           go tool cover -func=/tmp/ruuvibridge.cover | awk '$1 == "total:" { if ($3 != "100.0%") exit 1; found = 1 } END { if (!found) exit 1 }'
   docker:
     name: docker
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: read

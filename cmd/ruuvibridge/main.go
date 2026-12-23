@@ -6,10 +6,10 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	"github.com/barcar/RuuviBridge/common/logging"
-	"github.com/barcar/RuuviBridge/common/version"
-	"github.com/barcar/RuuviBridge/config"
-	"github.com/barcar/RuuviBridge/processor"
+	"github.com/Scrin/RuuviBridge/common/logging"
+	"github.com/Scrin/RuuviBridge/common/version"
+	"github.com/Scrin/RuuviBridge/config"
+	"github.com/Scrin/RuuviBridge/processor"
 )
 
 func main() {

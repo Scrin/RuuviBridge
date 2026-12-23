@@ -60,7 +60,9 @@ By default RuuviBridge parses the config in a flexible way, ignoring all unknown
 
 ### Tests
 
-Run the test suite with statement coverage using `go test ./... -coverprofile=coverage.out`. The CI workflow requires 100% statement coverage across all packages.
+Run the test suite with statement coverage using `go test ./... -coverprofile=coverage.out`. CI runs on pushes and pull requests and requires 100% statement coverage across all packages. Docker images are published only on pushes to `master` and on releases.
+
+The Go module and import paths retain the upstream `github.com/Scrin/RuuviBridge` name in forks; builds use the checked-out source.
 
 ### Installation
 

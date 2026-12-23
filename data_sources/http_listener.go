@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/barcar/RuuviBridge/config"
-	"github.com/barcar/RuuviBridge/parser"
+	"github.com/Scrin/RuuviBridge/config"
+	"github.com/Scrin/RuuviBridge/parser"
 	"github.com/rs/zerolog/log"
 )
 

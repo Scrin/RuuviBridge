@@ -3,7 +3,7 @@ package limiter
 import (
 	"time"
 
-	"github.com/barcar/RuuviBridge/parser"
+	"github.com/Scrin/RuuviBridge/parser"
 )
 
 type Limiter struct {

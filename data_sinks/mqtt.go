@@ -5,9 +5,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/barcar/RuuviBridge/common/limiter"
-	"github.com/barcar/RuuviBridge/config"
-	"github.com/barcar/RuuviBridge/parser"
+	"github.com/Scrin/RuuviBridge/common/limiter"
+	"github.com/Scrin/RuuviBridge/config"
+	"github.com/Scrin/RuuviBridge/parser"
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"github.com/rs/zerolog/log"
 )

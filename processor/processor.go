@@ -5,12 +5,12 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/barcar/RuuviBridge/common/version"
-	"github.com/barcar/RuuviBridge/config"
-	"github.com/barcar/RuuviBridge/data_sinks"
-	"github.com/barcar/RuuviBridge/data_sources"
-	"github.com/barcar/RuuviBridge/parser"
-	"github.com/barcar/RuuviBridge/value_calculator"
+	"github.com/Scrin/RuuviBridge/common/version"
+	"github.com/Scrin/RuuviBridge/config"
+	"github.com/Scrin/RuuviBridge/data_sinks"
+	"github.com/Scrin/RuuviBridge/data_sources"
+	"github.com/Scrin/RuuviBridge/parser"
+	"github.com/Scrin/RuuviBridge/value_calculator"
 	"github.com/rs/zerolog/log"
 )
 

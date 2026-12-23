@@ -1,4 +1,4 @@
-module github.com/barcar/RuuviBridge
+module github.com/Scrin/RuuviBridge
 
 go 1.26.0
 

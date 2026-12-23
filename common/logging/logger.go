@@ -4,7 +4,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/barcar/RuuviBridge/config"
+	"github.com/Scrin/RuuviBridge/config"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 )

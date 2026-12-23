@@ -1,7 +1,7 @@
 package data_sinks
 
 import (
-	"github.com/barcar/RuuviBridge/parser"
+	"github.com/Scrin/RuuviBridge/parser"
 	"github.com/rs/zerolog/log"
 )
 
