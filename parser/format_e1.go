@@ -15,7 +15,7 @@ func ParseFormatE1(input string) (Measurement, error) {
 	if err != nil {
 		return m, err
 	}
-	if len(data) < 32 {
+	if len(data) < 33 {
 		return m, errors.New("data is too short")
 	}
 

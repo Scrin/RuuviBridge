@@ -1,7 +1,6 @@
 package data_sinks
 
 import (
-	"encoding/json"
 	"fmt"
 	"strings"
 
@@ -308,7 +307,7 @@ func publishHomeAssistantDiscovery(client mqtt.Client, conf config.MQTTPublisher
 	if stateClass == "" {
 		stateClass = "measurement"
 	}
-	discoveryJson, err := json.Marshal(homeassistantDiscovery{
+	discoveryJson, err := marshalJSON(homeassistantDiscovery{
 		UniqueID:            id,
 		DeviceClass:         disco.DeviceClass,
 		StateTopic:          conf.TopicPrefix + "/" + measurement.Mac,
@@ -333,7 +332,7 @@ func publishHomeAssistantDiscovery(client mqtt.Client, conf config.MQTTPublisher
 		log.Error().Err(err).Msg("Failed to serialize Home Assistant discovery data")
 		return
 	}
-	attributesJson, err := json.Marshal(homeassistantDiscoveryAttributes{
+	attributesJson, err := marshalJSON(homeassistantDiscoveryAttributes{
 		Mac:                   measurement.Mac,
 		DataFormat:            fmt.Sprintf("%X", measurement.DataFormat),
 		CalibrationInProgress: measurement.CalibrationInProgress,

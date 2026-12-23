@@ -2,6 +2,7 @@ package main
 
 import (
 	"flag"
+	"os"
 
 	"github.com/rs/zerolog/log"
 
@@ -12,11 +13,17 @@ import (
 )
 
 func main() {
-	configPath := flag.String("config", "./config.yml", "The path to the configuration")
-	strictConfig := flag.Bool("strict-config", false, "Use strict parsing for the config file; will throw errors for invalid fields")
-	versionFlag := flag.Bool("version", false, "Prints the version and exits")
-	flag.Parse()
+	run(os.Args[1:], processor.Run)
+}
 
+func run(args []string, runProcessor func(config.Config)) {
+	flags := flag.NewFlagSet("ruuvibridge", flag.ContinueOnError)
+	configPath := flags.String("config", "./config.yml", "The path to the configuration")
+	strictConfig := flags.Bool("strict-config", false, "Use strict parsing for the config file; will throw errors for invalid fields")
+	versionFlag := flags.Bool("version", false, "Prints the version and exits")
+	if err := flags.Parse(args); err != nil {
+		log.Fatal().Err(err).Msg("Failed to parse command line arguments")
+	}
 	if *versionFlag {
 		version.Print()
 		return
@@ -28,5 +35,5 @@ func main() {
 		log.Fatal().Err(err).Msg("Failed to load config")
 	}
 	log.Debug().Str("configfile", *configPath).Msg("Config loaded")
-	processor.Run(conf)
+	runProcessor(conf)
 }

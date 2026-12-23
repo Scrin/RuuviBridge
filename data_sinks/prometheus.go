@@ -335,16 +335,14 @@ func recordMetrics(m parser.Measurement) {
 }
 
 func Prometheus(conf config.Prometheus) chan<- parser.Measurement {
-	port := conf.Port
-	if port == 0 {
-		port = 8081
-	}
+	port := prometheusPort(conf.Port)
 	log.Info().Int("port", port).Msg("Starting prometheus sink")
 	measurements := make(chan parser.Measurement, 1024)
 	measurementMetricPrefix := "ruuvi_"
 	if conf.MeasurementMetricPrefix != "" {
 		measurementMetricPrefix = fmt.Sprintf("%s_", conf.MeasurementMetricPrefix)
 	}
+
 	initMetrics(measurementMetricPrefix)
 	go func() {
 		for measurement := range measurements {
@@ -355,4 +353,11 @@ func Prometheus(conf config.Prometheus) chan<- parser.Measurement {
 	go http.ListenAndServe(fmt.Sprintf(":%d", port), promhttp.Handler())
 
 	return measurements
+}
+
+func prometheusPort(port int) int {
+	if port == 0 {
+		return 8081
+	}
+	return port
 }

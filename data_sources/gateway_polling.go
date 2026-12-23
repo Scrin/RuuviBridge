@@ -60,6 +60,10 @@ func gatewayPoller(url string, bearer_token string, interval time.Duration, meas
 }
 
 func poll(url string, bearer_token string, measurements chan<- parser.Measurement, seenTags map[string]int64, logger zerolog.Logger) {
+	pollWithClient(url, bearer_token, measurements, seenTags, logger, &http.Client{})
+}
+
+func pollWithClient(url string, bearer_token string, measurements chan<- parser.Measurement, seenTags map[string]int64, logger zerolog.Logger, client *http.Client) {
 	req, err := http.NewRequest("GET", url+"/history", nil)
 	if err != nil {
 		logger.Error().Err(err).Msg("Failed to construct GET request")
@@ -70,7 +74,6 @@ func poll(url string, bearer_token string, measurements chan<- parser.Measuremen
 		req.Header.Add("Authorization", "Bearer "+bearer_token)
 	}
 
-	client := &http.Client{}
 	resp, err := client.Do(req)
 	if err != nil {
 		logger.Error().Err(err).Msg("Failed to get history from gateway")
