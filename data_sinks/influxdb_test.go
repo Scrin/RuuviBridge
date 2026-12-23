@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Scrin/RuuviBridge/config"
-	"github.com/Scrin/RuuviBridge/parser"
+	"github.com/barcar/RuuviBridge/config"
+	"github.com/barcar/RuuviBridge/parser"
 	"github.com/influxdata/influxdb-client-go/v2/api/write"
 )
 

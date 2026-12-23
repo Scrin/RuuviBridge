@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Scrin/RuuviBridge/config"
+	"github.com/barcar/RuuviBridge/config"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 )

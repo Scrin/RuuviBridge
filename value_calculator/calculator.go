@@ -3,7 +3,7 @@ package value_calculator
 import (
 	"math"
 
-	"github.com/Scrin/RuuviBridge/parser"
+	"github.com/barcar/RuuviBridge/parser"
 )
 
 func CalcExtendedValues(m *parser.Measurement) {

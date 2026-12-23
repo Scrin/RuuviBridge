@@ -54,6 +54,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v2
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Get module path
+        id: module
+        run: |
+          module="$(go list -m)"
+          echo "path=$module" >> "$GITHUB_OUTPUT"
       - name: Build binary
         uses: wangyoucao577/go-release-action@v1.53
         with:
@@ -61,7 +70,7 @@ jobs:
           goos: ${{ matrix.goos }}
           goarch: ${{ matrix.goarch }}
           goversion: 1.26
-          ldflags: "-X github.com/Scrin/RuuviBridge/common/version.Version=${{ github.event.release.tag_name }}"
+          ldflags: "-X ${{ steps.module.outputs.path }}/common/version.Version=${{ github.event.release.tag_name }}"
           project_path: ./cmd/ruuvibridge
           binary_name: ruuvibridge
           retry: 10

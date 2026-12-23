@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Scrin/RuuviBridge/parser"
+	"github.com/barcar/RuuviBridge/parser"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 )
