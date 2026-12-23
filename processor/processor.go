@@ -15,6 +15,30 @@ import (
 )
 
 func Run(config config.Config) {
+	run(config, integrations{
+		startGatewayPolling: data_sources.StartGatewayPolling,
+		startMQTTListener:   data_sources.StartMQTTListener,
+		startHTTPListener:   data_sources.StartHTTPListener,
+		debug:               data_sinks.Debug,
+		influxDB:            data_sinks.InfluxDB,
+		influxDB3:           data_sinks.InfluxDB3,
+		prometheus:          data_sinks.Prometheus,
+		mqtt:                data_sinks.MQTT,
+	})
+}
+
+type integrations struct {
+	startGatewayPolling func(config.GatewayPolling, chan<- parser.Measurement) chan<- bool
+	startMQTTListener   func(config.MQTTListener, chan<- parser.Measurement) chan<- bool
+	startHTTPListener   func(config.HTTPListener, chan<- parser.Measurement) chan<- bool
+	debug               func() chan<- parser.Measurement
+	influxDB            func(config.InfluxDBPublisher) chan<- parser.Measurement
+	influxDB3           func(config.InfluxDB3Publisher) chan<- parser.Measurement
+	prometheus          func(config.Prometheus) chan<- parser.Measurement
+	mqtt                func(config.MQTTPublisher) chan<- parser.Measurement
+}
+
+func run(config config.Config, integrations integrations) {
 	log.Info().Str("version", version.Version).Msg("RuuviBridge starting up")
 	measurements := make(chan parser.Measurement, 1024)
 	var sinks []chan<- parser.Measurement
@@ -22,6 +46,7 @@ func Run(config config.Config) {
 	extendedValues := true     // default
 	includeUnofficial := false // default
 	filterMap := make(map[string]any)
+	disableFormats := []string(nil)
 	allowlist := false
 	denylist := false
 	namedOnly := false
@@ -31,6 +56,7 @@ func Run(config config.Config) {
 			extendedValues = *processing.ExtendedValues
 		}
 		includeUnofficial = processing.IncludeUnofficial
+		disableFormats = processing.DisableFormats
 		switch processing.FilterMode {
 		case "allowlist":
 			allowlist = true
@@ -60,17 +86,17 @@ func Run(config config.Config) {
 	log.Info().Msg("Starting data sources")
 	datasourcesStarted := false
 	if config.GatewayPolling != nil && (config.GatewayPolling.Enabled == nil || *config.GatewayPolling.Enabled) {
-		stop := data_sources.StartGatewayPolling(*config.GatewayPolling, measurements)
+		stop := integrations.startGatewayPolling(*config.GatewayPolling, measurements)
 		defer func() { stop <- true }()
 		datasourcesStarted = true
 	}
 	if config.MQTTListener != nil && (config.MQTTListener.Enabled == nil || *config.MQTTListener.Enabled) {
-		stop := data_sources.StartMQTTListener(*config.MQTTListener, measurements)
+		stop := integrations.startMQTTListener(*config.MQTTListener, measurements)
 		defer func() { stop <- true }()
 		datasourcesStarted = true
 	}
 	if config.HTTPListener != nil && (config.HTTPListener.Enabled == nil || *config.HTTPListener.Enabled) {
-		stop := data_sources.StartHTTPListener(*config.HTTPListener, measurements)
+		stop := integrations.startHTTPListener(*config.HTTPListener, measurements)
 		defer func() { stop <- true }()
 		datasourcesStarted = true
 	}
@@ -81,23 +107,23 @@ func Run(config config.Config) {
 	log.Info().Msg("Starting data sinks")
 	datasinksStarted := false
 	if config.Debug {
-		sinks = append(sinks, data_sinks.Debug())
+		sinks = append(sinks, integrations.debug())
 		datasinksStarted = true
 	}
 	if config.InfluxDBPublisher != nil && (config.InfluxDBPublisher.Enabled == nil || *config.InfluxDBPublisher.Enabled) {
-		sinks = append(sinks, data_sinks.InfluxDB(*config.InfluxDBPublisher))
+		sinks = append(sinks, integrations.influxDB(*config.InfluxDBPublisher))
 		datasinksStarted = true
 	}
 	if config.InfluxDB3Publisher != nil && (config.InfluxDB3Publisher.Enabled == nil || *config.InfluxDB3Publisher.Enabled) {
-		sinks = append(sinks, data_sinks.InfluxDB3(*config.InfluxDB3Publisher))
+		sinks = append(sinks, integrations.influxDB3(*config.InfluxDB3Publisher))
 		datasinksStarted = true
 	}
 	if config.Prometheus != nil && (config.Prometheus.Enabled == nil || *config.Prometheus.Enabled) {
-		sinks = append(sinks, data_sinks.Prometheus(*config.Prometheus))
+		sinks = append(sinks, integrations.prometheus(*config.Prometheus))
 		datasinksStarted = true
 	}
 	if config.MQTTPublisher != nil && (config.MQTTPublisher.Enabled == nil || *config.MQTTPublisher.Enabled) {
-		sinks = append(sinks, data_sinks.MQTT(*config.MQTTPublisher))
+		sinks = append(sinks, integrations.mqtt(*config.MQTTPublisher))
 		datasinksStarted = true
 	}
 	if !datasinksStarted {
@@ -116,7 +142,7 @@ func Run(config config.Config) {
 			continue
 		}
 
-		if slices.Contains(config.Processing.DisableFormats, fmt.Sprintf("%X", measurement.DataFormat)) {
+		if slices.Contains(disableFormats, fmt.Sprintf("%X", measurement.DataFormat)) {
 			log.Trace().Str("mac", measurement.Mac).Str("data_format", fmt.Sprintf("%X", measurement.DataFormat)).Msg("Measurement dropped")
 			continue
 		}

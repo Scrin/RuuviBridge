@@ -14,6 +14,8 @@ import (
 	"github.com/rs/zerolog/log"
 )
 
+var newInfluxDB3Client = influxdb3.New
+
 func InfluxDB3(conf config.InfluxDB3Publisher) chan<- parser.Measurement {
 	url := conf.Url
 	if url == "" {
@@ -44,7 +46,7 @@ func InfluxDB3(conf config.InfluxDB3Publisher) chan<- parser.Measurement {
 			clientConfig.WriteOptions = &opts
 		}
 	}
-	client, err := influxdb3.New(clientConfig)
+	client, err := newInfluxDB3Client(clientConfig)
 
 	if err != nil {
 		log.Error().Err(err).Msg("Failed to create InfluxDB3 client")

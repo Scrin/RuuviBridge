@@ -6,6 +6,22 @@ on:
       - master
 
 jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Run tests with coverage
+        run: go test ./... -coverprofile=/tmp/ruuvibridge.cover
+      - name: Enforce 100% statement coverage
+        run: |
+          go tool cover -func=/tmp/ruuvibridge.cover | tail -n 1
+          go tool cover -func=/tmp/ruuvibridge.cover | awk '$1 == "total:" { if ($3 != "100.0%") exit 1; found = 1 } END { if (!found) exit 1 }'
   docker:
     name: docker
     runs-on: ubuntu-latest

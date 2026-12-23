@@ -23,6 +23,8 @@ type message struct {
 	Coords string        `json:"coords"`
 }
 
+var newMQTTClient = mqtt.NewClient
+
 func StartMQTTListener(conf config.MQTTListener, measurements chan<- parser.Measurement) chan<- bool {
 	address := conf.BrokerAddress
 	if address == "" {
@@ -85,7 +87,7 @@ func StartMQTTListener(conf config.MQTTListener, measurements chan<- parser.Meas
 		}
 		opts.SetWill(conf.LWTTopic, payload, 0, true)
 	}
-	client := mqtt.NewClient(opts)
+	client := newMQTTClient(opts)
 	if token := client.Connect(); token.Wait() && token.Error() != nil {
 		log.Fatal().Err(token.Error()).Msg("Failed to connect to MQTT")
 	}

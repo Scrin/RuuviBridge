@@ -58,6 +58,10 @@ Check [config.sample.yml](./config.sample.yml) for a sample config. By default t
 
 By default RuuviBridge parses the config in a flexible way, ignoring all unknown fields. This can be changed with `-strict-config` command line flag, which will make RuuviBridge throw errors if there are unknown entries in the config. Do note that this only validates whether the config has a valid structure with right keys (ie. no typos in the keys), it does not validate whether the config makes sense as such.
 
+### Tests
+
+Run the test suite with statement coverage using `go test ./... -coverprofile=coverage.out`. The CI workflow requires 100% statement coverage across all packages.
+
 ### Installation
 
 Recommended method is using Docker with the prebuilt dockerimage: [ghcr.io/scrin/ruuvibridge](https://ghcr.io/scrin/ruuvibridge) for which you can use the provided [composefile](./docker-compose.yml)

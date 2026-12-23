@@ -1,7 +1,6 @@
 package data_sinks
 
 import (
-	"encoding/json"
 	"fmt"
 	"strconv"
 	"time"
@@ -12,6 +11,8 @@ import (
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"github.com/rs/zerolog/log"
 )
+
+var newMQTTClient = mqtt.NewClient
 
 func MQTT(conf config.MQTTPublisher) chan<- parser.Measurement {
 	address := conf.BrokerAddress
@@ -52,7 +53,7 @@ func MQTT(conf config.MQTTPublisher) chan<- parser.Measurement {
 		}
 		opts.SetWill(conf.LWTTopic, payload, 0, true)
 	}
-	client := mqtt.NewClient(opts)
+	client := newMQTTClient(opts)
 	if token := client.Connect(); token.Wait() && token.Error() != nil {
 		log.Error().
 			Str("target", server).
@@ -77,7 +78,7 @@ func MQTT(conf config.MQTTPublisher) chan<- parser.Measurement {
 				log.Trace().Str("mac", measurement.Mac).Msg("Skipping MQTT publish due to interval limit")
 				continue
 			}
-			data, err := json.Marshal(measurement)
+			data, err := marshalJSON(measurement)
 			if err != nil {
 				log.Error().Err(err).Msg("Failed to serialize measurement")
 			} else {
